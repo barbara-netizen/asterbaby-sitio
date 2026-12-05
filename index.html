@@ -218,7 +218,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
   const N = 36;
   document.getElementById("ver-ejemplo").addEventListener("click", () => {
     if (!box.childElementCount) {
-      for (let i = 1; i <= N; i++) { const im = new Image(); im.src = "img/ej/" + String(i).padStart(2, "0") + ".jpg"; im.alt = "Página " + i; im.loading = "lazy"; im.draggable = false; box.append(im); }
+      for (let i = 1; i <= N; i++) { const im = new Image(); im.src = "img/ej/" + String(i).padStart(2, "0") + ".jpg?v=20261205b"; im.alt = "Página " + i; im.loading = "lazy"; im.draggable = false; box.append(im); }
       const p = document.createElement("p"); p.className = "pie"; p.textContent = "Ejemplo en resolución de pantalla. Textos e ilustraciones © Bárbara Gutiérrez."; box.append(p);
     }
     v.hidden = false; v.scrollTop = 0; document.body.style.overflow = "hidden";
