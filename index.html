@@ -92,6 +92,15 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
     <p>Completá los datos y se arma un mail con el pedido para enviar desde tu correo. Bárbara te responde con el precio, el plazo y la forma de entrega.</p>
     <p class="hint">Si es para regalar y el bebé todavía no nació, podés encargarlo igual: los datos se completan después.</p>
   </div>
+  <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
+    <div class="card venta" id="venta">
+      <h2>¿Llegó un bebé a la familia? AsterBaby arma su librito.</h2>
+      <p>Con el nombre, la fecha, la hora y el lugar de nacimiento, la app calcula cómo estaba el cielo ese día: el Sol, la Luna, el Ascendente, Mercurio y Venus. Con eso compone un librito ilustrado de 13 × 18, con dibujos hechos a mano.</p>
+      <p>No es un horóscopo. No dice cómo va a ser ni qué le va a pasar. Propone otra cosa: imaginar que, cuando alguien nace, cada astro aporta una nota, y que esa melodía la va a ir componiendo el bebé con quienes le acompañan.</p>
+      <p>No es más que una manera poética de jugar con los planetas y las estrellas.</p>
+      <p class="firma"><i>AsterBaby.</i> El cielo del día en que llegaste.</p>
+      <a class="back" href="?intro" style="margin-top:4px;display:inline-block">▶ Ver la presentación</a>
+    </div>
   <form class="card" id="f" novalidate>
     <h3 style="margin-top:0">El bebé</h3>
     <label class="check"><input type="checkbox" id="sindatos"> Todavía no tengo los datos del nacimiento</label>
@@ -139,15 +148,6 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
     <pre id="pedido"></pre>
   </div>
 
-  <button class="ejbtn" type="button" id="ver-ejemplo"><b>Ver un librito de ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
-    <div class="card venta" id="venta">
-      <h2>¿Llegó un bebé a la familia? AsterBaby arma su librito.</h2>
-      <p>Con el nombre, la fecha, la hora y el lugar de nacimiento, la app calcula cómo estaba el cielo ese día: el Sol, la Luna, el Ascendente, Mercurio y Venus. Con eso compone un librito ilustrado de 13 × 18, con dibujos hechos a mano.</p>
-      <p>No es un horóscopo. No dice cómo va a ser ni qué le va a pasar. Propone otra cosa: imaginar que, cuando alguien nace, cada astro aporta una nota, y que esa melodía la va a ir componiendo el bebé con quienes le acompañan.</p>
-      <p>No es más que una manera poética de jugar con los planetas y las estrellas.</p>
-      <p class="firma"><i>AsterBaby.</i> El cielo del día en que llegaste.</p>
-      <a class="back" href="?intro" style="margin-top:4px;display:inline-block">▶ Ver la presentación</a>
-    </div>
 
 </main>
 <div id="visor" hidden role="dialog" aria-label="Librito de ejemplo">
@@ -215,7 +215,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
 <script>
 (() => {
   const v = document.getElementById("visor"), box = v.querySelector(".pags");
-  const N = 28;
+  const N = 36;
   document.getElementById("ver-ejemplo").addEventListener("click", () => {
     if (!box.childElementCount) {
       for (let i = 1; i <= N; i++) { const im = new Image(); im.src = "img/ej/" + String(i).padStart(2, "0") + ".jpg"; im.alt = "Página " + i; im.loading = "lazy"; im.draggable = false; box.append(im); }
