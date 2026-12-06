@@ -4,4 +4,4 @@ Sitio público de AsterBaby: presentación, formulario de pedido y un librito de
 
 Textos, ilustraciones y diseño: © Bárbara Gutiérrez. Todos los derechos reservados. No se permite reproducir ni reutilizar las imágenes ni los textos de este sitio.
 
-Fuentes: Bodoni Moda y Source Sans 3, licencia SIL Open Font License (ver `fonts/`).
+Fuente: Nunito, licencia SIL Open Font License (ver `fonts/`).
