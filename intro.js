@@ -1,4 +1,4 @@
-// Entrada de AsterBaby.
+// Entrada de «Tu bebé y las estrellas».
 // Siempre: los glifos aparecen sueltos, flotan, se juntan en ronda y cae el nombre.
 // En el sitio público (asterbaby.app o ?publico) sigue la presentación con el texto de Bárbara:
 // escenas con bebés, estrellas, glifos y el librito. Un toque pasa a la escena siguiente; «Saltar» entra.
@@ -43,7 +43,10 @@
     return { im, fx, fy };
   });
   const tt = el.querySelector(".tt");
-  [..."AsterBaby"].forEach((c, i) => {
+  let li = 0;
+  [..."Tu bebé y las estrellas"].forEach((c) => {
+    if (c === " ") { tt.append(" "); return; }
+    const i = li++;
     const sp = document.createElement("span"); sp.textContent = c; sp.style.color = COL[i % 4]; tt.append(sp);
     if (reduce) sp.style.opacity = 1;
     else sp.animate([{ transform: "translateY(-70px)", opacity: 0 }, { transform: "translateY(8px)", opacity: 1, offset: 0.7 }, { transform: "translateY(0)", opacity: 1 }],
@@ -79,7 +82,7 @@
       tt.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 400, fill: "forwards" });
       glyphs.forEach(({ im }) => fadeOut(im, 500));
       baby("jubilo_fuego", 56, 14); stars(7, [6, 6, 90, 44]);
-      say("¿Llegó un bebé a la familia?", "AsterBaby arma su librito.");
+      say("¿Llegó un bebé a la familia?", "Esta app arma su librito.");
     } },
     { t: 9500, run() {
       baby("posesi_agua", 44, 17); stars(4, [10, 8, 85, 40]);
@@ -117,7 +120,7 @@
     { t: 0, run() {
       const b = baby("salu_agua", 42, 12); stars(6, [6, 4, 90, 46]);
       card.classList.add("fin");
-      say(`<span class="logo">${[..."AsterBaby"].map((c, i) => `<span style="color:${COL[i % 4]}">${c}</span>`).join("")}</span>`, "El cielo del día en que llegaste.");
+      say(`<span class="logo">${(() => { let k = 0; return [..."Tu bebé y las estrellas"].map((c) => c === " " ? " " : `<span style="color:${COL[k++ % 4]}">${c}</span>`).join(""); })()}</span>`, "El cielo del día en que llegaste.");
       const go = mk("button", "entrar", card); go.type = "button"; go.textContent = "Entrar";
       go.addEventListener("click", (ev) => { ev.stopPropagation(); end(); });
       el.querySelector(".skip").textContent = ""; saltar.hidden = true;

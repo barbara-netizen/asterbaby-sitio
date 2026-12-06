@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>AsterBaby</title>
+<title>Tu bebé y las estrellas</title>
 <meta name="theme-color" content="#85ced1">
-<meta name="description" content="AsterBaby: un librito ilustrado con el cielo del día en que nació, impreso y cosido a mano. Textos e ilustraciones de Bárbara Gutiérrez.">
+<meta name="description" content="Tu bebé y las estrellas: un librito ilustrado con el cielo del día en que nació, impreso y cosido a mano. Textos e ilustraciones de Bárbara Gutiérrez.">
 <link rel="icon" href="img/vin_estrella.png">
 <style>
 @font-face{font-family:"Nunito";font-style:normal;font-weight:400;src:url(fonts/nunito-400.woff2) format("woff2")}
@@ -19,7 +19,7 @@
 body{margin:0;background:#f7f0e2 url(img/fondo_guardas.jpg) center top/1100px auto repeat;color:var(--ink);font:17px/1.5 "Nunito",sans-serif;min-height:100vh}
 header{padding:26px 20px 4px;text-align:center}
 header a{text-decoration:none}
-header h1{display:inline-block;font:italic 500 46px/1.05 "Nunito",sans-serif;margin:0;padding:6px 22px 8px;background:rgba(255,250,240,.88);border-radius:16px}
+header h1{display:inline-block;max-width:92vw;font:italic 500 clamp(28px,7vw,46px)/1.1 "Nunito",sans-serif;margin:0;padding:6px 22px 8px;background:rgba(255,250,240,.88);border-radius:16px}
 .t-f{color:#b5531c}.t-t{color:#4f5c1f}.t-a{color:#8a6410}.t-w{color:#2f4673}
 header p{margin:8px auto 0;font-size:15px;display:table;background:rgba(255,250,240,.88);padding:3px 12px;border-radius:10px}
 main{max-width:560px;margin:0 auto;padding:10px 16px 60px}
@@ -61,11 +61,11 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
 #intro .card-tx{position:absolute;left:50%;bottom:calc(5vh + 34px);transform:translateX(-50%);width:min(88vw,520px);background:rgba(255,250,240,.95);border-radius:18px;padding:16px 20px 18px;text-align:center;opacity:0;box-shadow:0 3px 14px rgba(20,50,60,.18)}
 #intro .card-tx h2{font:italic 500 clamp(24px,6.6vw,32px)/1.15 "Nunito",sans-serif;color:#1f4e63;margin:0 0 4px}
 #intro .card-tx p{margin:0;font-size:clamp(16px,4.4vw,19px);line-height:1.45}
-#intro .card-tx .logo{font:italic 500 clamp(44px,13vw,70px)/1 "Nunito",sans-serif}
+#intro .card-tx .logo{display:block;font:italic 500 clamp(30px,8vw,54px)/1.1 "Nunito",sans-serif}
 #intro .card-tx.fin p{font:italic 400 clamp(18px,5vw,22px) "Nunito",sans-serif;color:#1f4e63;margin-top:6px}
 #intro .entrar{display:block;margin:14px auto 0;padding:11px 34px;border:0;border-radius:12px;background:#1f4e63;color:#fff;font:600 17px "Nunito",sans-serif;cursor:pointer}
 #intro .saltar{position:absolute;top:14px;right:14px;z-index:3;border:0;border-radius:10px;padding:6px 12px;background:rgba(255,250,240,.9);color:#1f4e63;font:600 14px "Nunito",sans-serif;cursor:pointer}
-#intro .tt{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);text-align:center;font:italic 500 clamp(36px,10.5vw,84px)/1 "Nunito",sans-serif}
+#intro .tt{position:absolute;left:6%;right:6%;top:50%;transform:translateY(-50%);text-align:center;font:italic 500 clamp(30px,7.5vw,68px)/1.1 "Nunito",sans-serif}
 #intro .tt span{display:inline-block;opacity:0}
 #intro .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#1f4e63}
 #intro.out{opacity:0;pointer-events:none}
@@ -83,7 +83,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
 <body>
 <div id="intro" aria-hidden="true"><div class="tt"></div><div class="skip">Tocá para entrar</div></div>
 <header>
-  <h1 aria-label="AsterBaby"><span class="t-f">A</span><span class="t-t">s</span><span class="t-a">t</span><span class="t-w">e</span><span class="t-f">r</span><span class="t-t">B</span><span class="t-a">a</span><span class="t-w">b</span><span class="t-f">y</span></h1>
+  <h1 aria-label="Tu bebé y las estrellas"><span class="t-f">T</span><span class="t-t">u</span> <span class="t-a">b</span><span class="t-w">e</span><span class="t-f">b</span><span class="t-t">é</span> <span class="t-a">y</span> <span class="t-w">l</span><span class="t-f">a</span><span class="t-t">s</span> <span class="t-a">e</span><span class="t-w">s</span><span class="t-f">t</span><span class="t-t">r</span><span class="t-a">e</span><span class="t-w">l</span><span class="t-f">l</span><span class="t-t">a</span><span class="t-a">s</span></h1>
   <p>Un librito ilustrado con el cielo del día en que nació</p>
 </header>
 <main>
@@ -96,11 +96,11 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
   </div>
   <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
     <div class="card venta" id="venta">
-      <h2>¿Llegó un bebé a la familia? AsterBaby arma su librito.</h2>
+      <h2>¿Llegó un bebé a la familia? Esta app arma su librito.</h2>
       <p>Con el nombre, la fecha, la hora y el lugar de nacimiento, la app calcula cómo estaba el cielo ese día: el Sol, la Luna, el Ascendente, Mercurio y Venus. Con eso compone un librito ilustrado de 13 × 18, con dibujos hechos a mano.</p>
       <p>No es un horóscopo. No dice cómo va a ser ni qué le va a pasar. Propone otra cosa: imaginar que, cuando alguien nace, cada astro aporta una nota, y que esa melodía la va a ir componiendo el bebé con quienes le acompañan.</p>
       <p>No es más que una manera poética de jugar con los planetas y las estrellas.</p>
-      <p class="firma"><i>AsterBaby.</i> El cielo del día en que llegaste.</p>
+      <p class="firma"><i>Tu bebé y las estrellas.</i> El cielo del día en que llegaste.</p>
       <a class="back" href="?intro" style="margin-top:4px;display:inline-block">▶ Ver la presentación</a>
     </div>
   <form class="card" id="f" novalidate>
@@ -157,7 +157,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
   <div class="pags"></div>
 </div>
 <footer style="text-align:center;font-size:12px;color:#3e4a52;padding:0 16px 28px"><span style="background:rgba(255,250,240,.88);padding:3px 10px;border-radius:8px;display:inline-block">Textos e ilustraciones: © Bárbara Gutiérrez · Los datos del pedido van solo en el mail que enviás vos; esta página no los guarda.</span></footer>
-<script src="intro.js"></script>
+<script src="intro.js?v=20261206c"></script>
 <script>
 (() => {
   const MAIL = "gutierrez.barbarita@gmail.com";
@@ -190,7 +190,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#tm"))) return err("Revisá tu mail.");
     if (!v("#loc")) return err("Falta la localidad para la entrega.");
     const cant = Math.max(1, Math.min(20, parseInt(v("#cant"), 10) || 1));
-    const L = ["Hola, Bárbara. Quiero encargar AsterBaby impreso.", "", "EL BEBÉ"];
+    const L = ["Hola, Bárbara. Quiero encargar «Tu bebé y las estrellas» impreso.", "", "EL BEBÉ"];
     if (sin) L.push("Todavía no tengo los datos del nacimiento.");
     else L.push(`Nombre: ${v("#n")}`, `Fecha: ${fecha(v("#fe"))}`, `Hora: ${$("#sh").checked ? "no sabemos la hora" : v("#h")}`, `Lugar: ${v("#l")}`);
     L.push("", "EL PEDIDO", `Ejemplares: ${cant}`, `Para regalar: ${$("#regalo").checked ? "sí" : "no"}`);
@@ -201,7 +201,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
     if (v("#com")) L.push("", `Comentarios: ${v("#com")}`);
     L.push("", "Quedo a la espera del precio y el plazo. Gracias.");
     const body = L.join("\n");
-    const subject = `Encargo AsterBaby${sin ? "" : " — " + v("#n")}`;
+    const subject = `Encargo «Tu bebé y las estrellas»${sin ? "" : " — " + v("#n")}`;
     $("#pedido").textContent = `Para: ${MAIL}\nAsunto: ${subject}\n\n${body}`;
     const a = $("#mail-a"); a.textContent = MAIL; a.href = `mailto:${MAIL}`;
     $("#msg").hidden = true; $("#listo").hidden = false;
