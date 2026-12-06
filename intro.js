@@ -96,7 +96,7 @@
       ["img/luna_agua.jpg", "img/venus_fuego.jpg"].forEach((src, i) => { const p = img(src, "pg side s" + i, book); p.style.opacity = 0;
         if (reduce) p.style.opacity = 1; else p.animate([{ opacity: 0, transform: "translateX(0) rotate(0)" }, { opacity: 1, transform: `translateX(${i ? 40 : -40}%) rotate(${i ? 6 : -6}deg) scale(.9)` }], { duration: 800, delay: 900 + i * 250, fill: "forwards", easing: "ease-out" }); });
       stars(3, [6, 6, 92, 14]);
-      say("", "Con eso compone un librito ilustrado de 13 × 18, con ilustraciones originales.");
+      say("", "Con eso compone un librito de 13 × 18, con ilustraciones originales.");
     } },
     { t: 5800, run() {
       baby("sentaditoserio_tierra", 34, 16);
