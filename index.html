@@ -72,6 +72,13 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
 .venta h2{font:italic 500 25px/1.2 "Nunito",sans-serif;color:var(--accent);margin:0 0 10px}.venta p{margin:0 0 10px;font-size:16px}.venta .firma{font:italic 400 19px "Nunito",sans-serif;color:var(--accent)}
 .ejbtn{display:block;width:100%;text-align:center;margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--paper);border:2px solid var(--aqua);color:var(--accent);font:inherit;cursor:pointer;box-shadow:0 2px 10px rgba(30,60,70,.12)}
 .ejbtn b{font:italic 600 19px "Nunito",sans-serif;display:block}
+.opciones{display:grid;gap:12px;margin:8px 0 4px}
+.opcion{display:flex;gap:12px;align-items:flex-start;padding:14px;border:2px solid var(--aqua);border-radius:14px;background:#fff;cursor:pointer;font-weight:400;font-size:15px;line-height:1.4;margin:0}
+.opcion input{margin-top:4px;flex:none;width:auto}
+.opcion b{display:block;font:italic 600 17px/1.3 "Nunito",sans-serif;color:var(--accent);margin-bottom:4px}
+.opcion em{display:block;font-style:normal;font-weight:700;margin-top:6px;color:var(--accent)}
+.opcion:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radius:12px;background:#009ee3;color:#fff;font:600 17px "Nunito",sans-serif;text-decoration:none}
 #visor{position:fixed;inset:0;z-index:40;background:#1f4e63;overflow-y:auto;-webkit-overflow-scrolling:touch}
 #visor .barra{position:sticky;top:0;display:flex;justify-content:space-between;align-items:center;padding:10px 14px;background:rgba(31,78,99,.96);color:#fff;font-size:15px;z-index:2}
 #visor .barra button{border:0;border-radius:10px;padding:7px 14px;background:#fffaf0;color:#1f4e63;font:600 15px "Nunito",sans-serif;cursor:pointer}
@@ -90,8 +97,8 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
   <div class="card intro">
     <img src="img/vin_estrella.png" alt="">
     <h2>Encargar el librito</h2>
-    <p>Cada librito se imprime a color en 13 × 18 cm y lo cose a mano Bárbara Gutiérrez, autora de los textos y las ilustraciones.</p>
-    <p>Completá los datos y se arma un mail con el pedido para enviar desde tu correo. Bárbara te responde con el precio, el plazo y la forma de entrega.</p>
+    <p>Cada librito lo arma Bárbara Gutiérrez, autora de los textos y las ilustraciones, con los datos del nacimiento.</p>
+    <p>Podés pedirlo impreso a color en 13 × 18 cm, encuadernado y cosido a mano, o en PDF para mandarlo de regalo por mail o por WhatsApp.</p>
     <p class="hint">Si es para regalar y el bebé todavía no nació, podés encargarlo igual: los datos se completan después.</p>
   </div>
   <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
@@ -118,13 +125,6 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
       <input type="text" id="l" placeholder="Ciudad, provincia o país" autocomplete="off">
     </div>
 
-    <h3>El pedido</h3>
-    <label for="cant">Cantidad de ejemplares</label>
-    <input type="number" id="cant" min="1" max="20" value="1" inputmode="numeric">
-    <label class="check"><input type="checkbox" id="regalo"> Es para regalar</label>
-    <label for="ded">Dedicatoria <span class="op">(opcional)</span></label>
-    <textarea id="ded" maxlength="300" placeholder="Unas líneas para la primera página"></textarea>
-
     <h3>Tus datos</h3>
     <label for="tn">Tu nombre</label>
     <input type="text" id="tn" maxlength="60" autocomplete="name">
@@ -132,24 +132,48 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
       <div><label for="tm">Tu mail</label><input type="email" id="tm" maxlength="80" autocomplete="email"></div>
       <div><label for="tt">Teléfono <span class="op">(opcional)</span></label><input type="tel" id="tt" maxlength="30" autocomplete="tel"></div>
     </div>
-    <label for="loc">Localidad para la entrega</label>
-    <input type="text" id="loc" maxlength="80" placeholder="Por ejemplo: Palermo, CABA">
-    <label for="com">Comentarios <span class="op">(opcional)</span></label>
-    <textarea id="com" maxlength="600"></textarea>
 
-    <p class="hint">Precio y plazos: a consultar.</p>
-    <button class="main" type="submit">Preparar el mail del pedido</button>
+    <button class="main" type="submit">Hacé tu pedido</button>
     <div id="msg" class="note" hidden></div>
   </form>
 
-  <div class="card" id="listo" hidden>
-    <h3 style="margin-top:0">Falta un paso</h3>
-    <p>Se abrió tu programa de correo con el pedido escrito: revisalo y tocá <b>Enviar</b>.</p>
-    <p class="hint">Si no se abrió nada, copiá el pedido y mandalo a <b><a id="mail-a"></a></b>.</p>
-    <button class="sec" id="copiar" type="button">Copiar el pedido</button>
-    <pre id="pedido"></pre>
+  <div class="card" id="elegir" hidden>
+    <h3 style="margin-top:0">¿Cómo lo querés?</h3>
+    <div class="opciones">
+      <label class="opcion"><input type="radio" name="tipo" value="impreso">
+        <span><b>¿Lo querés encuadernado y cosido a mano, muy artesanalmente?</b>
+        Librito impreso a color de 13 × 18 cm. También recibís el PDF apenas esté listo, y Bárbara te escribe para combinar el tiempo de espera y el lugar de entrega.
+        <em class="precio" data-tipo="impreso"></em></span></label>
+      <label class="opcion"><input type="radio" name="tipo" value="pdf">
+        <span><b>¿Lo querés en forma de PDF descargable, para mandarlo por mail o por WhatsApp de regalo?</b>
+        Bárbara arma el librito y te lo manda en PDF por mail.
+        <em class="precio" data-tipo="pdf"></em></span></label>
+    </div>
+
+    <div id="solo-impreso" hidden>
+      <label for="cant">Cantidad de ejemplares</label>
+      <input type="number" id="cant" min="1" max="20" value="1" inputmode="numeric">
+      <label for="loc">Localidad para la entrega</label>
+      <input type="text" id="loc" maxlength="80" placeholder="Por ejemplo: Palermo, CABA">
+    </div>
+    <label class="check"><input type="checkbox" id="regalo"> Es para regalar</label>
+    <label for="ded">Dedicatoria <span class="op">(opcional)</span></label>
+    <textarea id="ded" maxlength="300" placeholder="Unas líneas para la primera página"></textarea>
+    <label for="com">Comentarios <span class="op">(opcional)</span></label>
+    <textarea id="com" maxlength="600"></textarea>
+
+    <button class="main" type="button" id="enviar">Enviar el pedido</button>
+    <div id="msg2" class="note" hidden></div>
   </div>
 
+  <div class="card" id="listo" hidden>
+    <h3 style="margin-top:0">Falta poco</h3>
+    <p><b>1.</b> Se abrió tu programa de correo con el pedido escrito: revisalo y tocá <b>Enviar</b>.</p>
+    <p class="hint">Si no se abrió nada, copiá el pedido y mandalo a <b><a id="mail-a"></a></b>.</p>
+    <button class="sec" id="copiar" type="button">Copiar el pedido</button>
+    <div id="paso-pago"></div>
+    <pre id="pedido"></pre>
+  </div>
 
 </main>
 <div id="visor" hidden role="dialog" aria-label="Librito de ejemplo">
@@ -161,6 +185,11 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
 <script>
 (() => {
   const MAIL = "gutierrez.barbarita@gmail.com";
+  // PRECIOS Y PAGO: completar. Si quedan vacíos, el sitio dice «Precio a consultar» y no muestra el botón de pago.
+  const OPC = {
+    impreso: { nombre: "encuadernado y cosido a mano", precio: "", pago: "" },
+    pdf:     { nombre: "en PDF descargable",           precio: "", pago: "" },
+  };
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
   if (q.get("n")) $("#n").value = q.get("n");
@@ -168,43 +197,55 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
   if (q.get("h")) $("#h").value = q.get("h");
   if (q.get("sh") === "1") $("#sh").checked = true;
   if (q.get("l")) $("#l").value = q.get("l");
+  document.querySelectorAll(".precio").forEach((e) => { const o = OPC[e.dataset.tipo]; e.textContent = o.precio ? o.precio : "Precio a consultar"; });
   const sync = () => {
     $("#datos-bebe").hidden = $("#sindatos").checked;
     $("#h").disabled = $("#sh").checked; if ($("#sh").checked) $("#h").value = "";
   };
   $("#sindatos").addEventListener("change", sync); $("#sh").addEventListener("change", sync); sync();
-  const fecha = (v) => { if (!v) return ""; const [y, m, d] = v.split("-"); return `${d}/${m}/${y}`; };
-  const err = (t) => { const m = $("#msg"); m.className = "note err"; m.textContent = t; m.hidden = false; };
+  const tipo = () => { const r = document.querySelector('input[name="tipo"]:checked'); return r ? r.value : ""; };
+  document.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", () => { $("#solo-impreso").hidden = tipo() !== "impreso"; $("#msg2").hidden = true; }));
+  const fecha = (x) => { if (!x) return ""; const [y, m, d] = x.split("-"); return `${d}/${m}/${y}`; };
+  const err = (id, t) => { const m = $(id); m.className = "note err"; m.textContent = t; m.hidden = false; };
+  const v = (id) => $(id).value.trim();
 
   $("#f").addEventListener("submit", (ev) => {
     ev.preventDefault();
-    const v = (id) => $(id).value.trim();
-    const sin = $("#sindatos").checked;
-    if (!sin) {
-      if (!v("#n")) return err("Falta el nombre del bebé.");
-      if (!v("#fe")) return err("Falta la fecha de nacimiento.");
-      if (!$("#sh").checked && !v("#h")) return err("Falta la hora (o marcá «No sabemos la hora»).");
-      if (!v("#l")) return err("Falta el lugar de nacimiento.");
+    if (!$("#sindatos").checked) {
+      if (!v("#n")) return err("#msg", "Falta el nombre del bebé.");
+      if (!v("#fe")) return err("#msg", "Falta la fecha de nacimiento.");
+      if (!$("#sh").checked && !v("#h")) return err("#msg", "Falta la hora (o marcá «No sabemos la hora»).");
+      if (!v("#l")) return err("#msg", "Falta el lugar de nacimiento.");
     }
-    if (!v("#tn")) return err("Falta tu nombre.");
-    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#tm"))) return err("Revisá tu mail.");
-    if (!v("#loc")) return err("Falta la localidad para la entrega.");
-    const cant = Math.max(1, Math.min(20, parseInt(v("#cant"), 10) || 1));
-    const L = ["Hola, Bárbara. Quiero encargar «Tu bebé y las estrellas» impreso.", "", "EL BEBÉ"];
+    if (!v("#tn")) return err("#msg", "Falta tu nombre.");
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#tm"))) return err("#msg", "Revisá tu mail.");
+    $("#msg").hidden = true; $("#elegir").hidden = false;
+    $("#elegir").scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+
+  $("#enviar").addEventListener("click", () => {
+    const t = tipo(); if (!t) return err("#msg2", "Elegí una de las dos opciones.");
+    if (t === "impreso" && !v("#loc")) return err("#msg2", "Falta la localidad para la entrega.");
+    const sin = $("#sindatos").checked, o = OPC[t];
+    const L = [`Hola, Bárbara. Quiero encargar «Tu bebé y las estrellas» ${o.nombre}.`, "", "EL BEBÉ"];
     if (sin) L.push("Todavía no tengo los datos del nacimiento.");
     else L.push(`Nombre: ${v("#n")}`, `Fecha: ${fecha(v("#fe"))}`, `Hora: ${$("#sh").checked ? "no sabemos la hora" : v("#h")}`, `Lugar: ${v("#l")}`);
-    L.push("", "EL PEDIDO", `Ejemplares: ${cant}`, `Para regalar: ${$("#regalo").checked ? "sí" : "no"}`);
+    L.push("", "EL PEDIDO", `Opción: ${o.nombre}${o.precio ? " (" + o.precio + ")" : ""}`);
+    if (t === "impreso") L.push(`Ejemplares: ${Math.max(1, Math.min(20, parseInt(v("#cant"), 10) || 1))}`, `Localidad para la entrega: ${v("#loc")}`);
+    L.push(`Para regalar: ${$("#regalo").checked ? "sí" : "no"}`);
     if (v("#ded")) L.push(`Dedicatoria: ${v("#ded")}`);
     L.push("", "MIS DATOS", `Nombre: ${v("#tn")}`, `Mail: ${v("#tm")}`);
     if (v("#tt")) L.push(`Teléfono: ${v("#tt")}`);
-    L.push(`Localidad para la entrega: ${v("#loc")}`);
     if (v("#com")) L.push("", `Comentarios: ${v("#com")}`);
-    L.push("", "Quedo a la espera del precio y el plazo. Gracias.");
+    L.push("", o.pago ? "Pago con Mercado Pago desde el sitio. Gracias." : "Quedo a la espera del precio y la forma de pago. Gracias.");
     const body = L.join("\n");
-    const subject = `Encargo «Tu bebé y las estrellas»${sin ? "" : " — " + v("#n")}`;
+    const subject = `Encargo «Tu bebé y las estrellas», ${t === "pdf" ? "PDF" : "impreso"}${sin ? "" : " — " + v("#n")}`;
     $("#pedido").textContent = `Para: ${MAIL}\nAsunto: ${subject}\n\n${body}`;
     const a = $("#mail-a"); a.textContent = MAIL; a.href = `mailto:${MAIL}`;
-    $("#msg").hidden = true; $("#listo").hidden = false;
+    $("#paso-pago").innerHTML = o.pago
+      ? `<p style="margin-top:18px"><b>2.</b> Pagá con Mercado Pago${o.precio ? " (" + o.precio + ")" : ""}:</p><a class="pagar" href="${o.pago}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`
+      : `<p style="margin-top:18px"><b>2.</b> Bárbara te responde por mail con el precio y la forma de pago.</p>`;
+    $("#msg2").hidden = true; $("#listo").hidden = false;
     $("#listo").scrollIntoView({ behavior: "smooth", block: "start" });
     location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
