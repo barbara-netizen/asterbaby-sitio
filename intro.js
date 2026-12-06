@@ -67,7 +67,7 @@
   const twinkle = (n) => { if (!reduce) n.animate([{ rotate: "0deg", scale: 1 }, { rotate: "18deg", scale: 1.15 }, { rotate: "0deg", scale: 1 }], { duration: rnd(1600, 2600), iterations: Infinity, easing: "ease-in-out", delay: rnd(0, 900) }); };
   const clear = () => { [...stage.children].forEach((n) => fadeOut(n, 350)); setTimeout(() => (stage.innerHTML = ""), 380); };
   const stars = (n, box) => { for (let i = 0; i < n; i++) { const s = img("img/vin_estrella.png", "st", stage); const w = rnd(20, 42); s.style.width = w + "px"; s.style.left = rnd(box[0], box[2]) + "%"; s.style.top = rnd(box[1], box[3]) + "%"; s.style.opacity = 0; pop(s, 250 + i * 120); twinkle(s); } };
-  const baby = (name, w = 46, top = 16) => { const b = img("img/p/" + name + ".png", "bb", stage); b.style.width = `min(${w}vw, ${w * 0.55}vh)`; b.style.top = top + "%"; b.style.opacity = 0; pop(b, 100); float(b); return b; };
+  const baby = (name, w = 46, top = 16) => { const b = img("img/p/" + name + ".png", "bb", stage); b.style.width = `min(${Math.min(w * 1.6, 92)}vw, ${w * 0.88}vh)`; b.style.top = top + "%"; b.style.opacity = 0; pop(b, 100); float(b); return b; };
   const say = (head, body) => {
     card.innerHTML = (head ? `<h2>${head}</h2>` : "") + (body ? `<p>${body}</p>` : "");
     if (reduce) { card.style.opacity = 1; return; }
@@ -84,7 +84,7 @@
     { t: 9500, run() {
       baby("posesi_agua", 44, 17); stars(4, [10, 8, 85, 40]);
       // los glifos vuelven en ronda alrededor del bebé, como el cielo de ese día
-      S.forEach((s, k) => { const g = img("img/g/" + s + ".png", "gl2", stage); const a = k * Math.PI / 6, r = Math.min(W * 0.42, H * 0.22); g.style.left = `calc(50% + ${r * Math.cos(a)}px)`; g.style.top = `calc(31% + ${r * 0.8 * Math.sin(a)}px)`; g.style.opacity = 0; pop(g, 150 + k * 70); float(g, 5, 3000); });
+      S.forEach((s, k) => { const g = img("img/g/" + s + ".png", "gl2", stage); const a = k * Math.PI / 6, r = Math.min(W * 0.46, H * 0.32); g.style.left = `calc(50% + ${r * Math.cos(a)}px)`; g.style.top = `calc(31% + ${r * 0.8 * Math.sin(a)}px)`; g.style.opacity = 0; pop(g, 150 + k * 70); float(g, 5, 3000); });
       say("", "Con el nombre, la fecha, la hora y el lugar de nacimiento, la app calcula cómo estaba el cielo ese día: el Sol, la Luna, el Ascendente, Mercurio y Venus.");
     } },
     { t: 6500, run() {
