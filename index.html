@@ -181,7 +181,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   <div class="pags"></div>
 </div>
 <footer style="text-align:center;font-size:12px;color:#3e4a52;padding:0 16px 28px"><span style="background:rgba(255,250,240,.88);padding:3px 10px;border-radius:8px;display:inline-block">Textos e ilustraciones: © Bárbara Gutiérrez · Los datos del pedido van solo en el mail que enviás vos; esta página no los guarda.</span></footer>
-<script src="intro.js?v=20261209a"></script>
+<script src="intro.js?v=20261209b"></script>
 <script>
 (() => {
   const MAIL = "gutierrez.barbarita@gmail.com";
@@ -261,7 +261,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   const N = 36;
   document.getElementById("ver-ejemplo").addEventListener("click", () => {
     if (!box.childElementCount) {
-      for (let i = 1; i <= N; i++) { const im = new Image(); im.src = "img/ej/" + String(i).padStart(2, "0") + ".jpg?v=20261209a"; im.alt = "Página " + i; im.loading = "lazy"; im.draggable = false; box.append(im); }
+      for (let i = 1; i <= N; i++) { const im = new Image(); im.src = "img/ej/" + String(i).padStart(2, "0") + ".jpg?v=20261209b"; im.alt = "Página " + i; im.loading = "lazy"; im.draggable = false; box.append(im); }
       const p = document.createElement("p"); p.className = "pie"; p.textContent = "Ejemplo en resolución de pantalla. Textos e ilustraciones © Bárbara Gutiérrez."; box.append(p);
     }
     v.hidden = false; v.scrollTop = 0; document.body.style.overflow = "hidden";
