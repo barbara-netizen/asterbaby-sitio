@@ -30,7 +30,7 @@ h3{font:italic 500 20px "Nunito",sans-serif;margin:18px 0 0;color:var(--accent)}
 .intro img{float:right;width:96px;margin:0 0 6px 10px}
 label{display:block;font-weight:600;font-size:15px;margin:12px 0 4px}
 label .op{font-weight:400;color:var(--muted)}
-input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],textarea{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
+input[type=text],input[type=email],input[type=tel],input[type=date],input[type=time],input[type=number],textarea,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff;color:var(--ink)}
 textarea{min-height:84px;resize:vertical}
 .row{display:flex;gap:10px}.row>div{flex:1}
 .check{display:flex;align-items:center;gap:8px;font-weight:400;margin-top:8px;font-size:15px}
@@ -99,7 +99,6 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     <h2>Encargar el librito</h2>
     <p>Cada librito lo arma Bárbara Gutiérrez, autora de los textos y las ilustraciones, con los datos del nacimiento.</p>
     <p>Podés pedirlo impreso a color en 13 × 18 cm, encuadernado y cosido a mano, o en PDF para mandarlo de regalo por mail o por WhatsApp.</p>
-    <p class="hint">Si es para regalar y el bebé todavía no nació, podés encargarlo igual: los datos se completan después.</p>
   </div>
   <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
     <div class="card venta" id="venta">
@@ -112,7 +111,6 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     </div>
   <form class="card" id="f" novalidate>
     <h3 style="margin-top:0">El bebé</h3>
-    <label class="check"><input type="checkbox" id="sindatos"> Todavía no tengo los datos del nacimiento</label>
     <div id="datos-bebe">
       <label for="n">Nombre del bebé</label>
       <input type="text" id="n" maxlength="30" autocomplete="off">
@@ -121,6 +119,17 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
         <div><label for="h">Hora</label><input type="time" id="h"></div>
       </div>
       <label class="check"><input type="checkbox" id="sh"> No sabemos la hora</label>
+      <div id="tramo-box" hidden>
+        <label for="tramo">¿En qué momento del día nació, más o menos?</label>
+        <select id="tramo">
+          <option value="">Elegí una opción</option>
+          <option value="madrugada (entre las 0 y las 6)">Madrugada (entre las 0 y las 6)</option>
+          <option value="mañana (entre las 6 y las 12)">Mañana (entre las 6 y las 12)</option>
+          <option value="tarde (entre las 12 y las 18)">Tarde (entre las 12 y las 18)</option>
+          <option value="noche (entre las 18 y las 24)">Noche (entre las 18 y las 24)</option>
+          <option value="no sabemos nada de la hora">No sabemos nada de la hora</option>
+        </select>
+      </div>
       <label for="l">Lugar de nacimiento</label>
       <input type="text" id="l" placeholder="Ciudad, provincia o país" autocomplete="off">
     </div>
@@ -199,10 +208,10 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   if (q.get("l")) $("#l").value = q.get("l");
   document.querySelectorAll(".precio").forEach((e) => { const o = OPC[e.dataset.tipo]; e.textContent = o.precio ? o.precio : "Precio a consultar"; });
   const sync = () => {
-    $("#datos-bebe").hidden = $("#sindatos").checked;
+    $("#tramo-box").hidden = !$("#sh").checked; if (!$("#sh").checked) $("#tramo").value = "";
     $("#h").disabled = $("#sh").checked; if ($("#sh").checked) $("#h").value = "";
   };
-  $("#sindatos").addEventListener("change", sync); $("#sh").addEventListener("change", sync); sync();
+  $("#sh").addEventListener("change", sync); sync();
   const tipo = () => { const r = document.querySelector('input[name="tipo"]:checked'); return r ? r.value : ""; };
   document.querySelectorAll('input[name="tipo"]').forEach((r) => r.addEventListener("change", () => { $("#solo-impreso").hidden = tipo() !== "impreso"; $("#msg2").hidden = true; }));
   const fecha = (x) => { if (!x) return ""; const [y, m, d] = x.split("-"); return `${d}/${m}/${y}`; };
@@ -211,12 +220,11 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
 
   $("#f").addEventListener("submit", (ev) => {
     ev.preventDefault();
-    if (!$("#sindatos").checked) {
-      if (!v("#n")) return err("#msg", "Falta el nombre del bebé.");
-      if (!v("#fe")) return err("#msg", "Falta la fecha de nacimiento.");
-      if (!$("#sh").checked && !v("#h")) return err("#msg", "Falta la hora (o marcá «No sabemos la hora»).");
-      if (!v("#l")) return err("#msg", "Falta el lugar de nacimiento.");
-    }
+    if (!v("#n")) return err("#msg", "Falta el nombre del bebé.");
+    if (!v("#fe")) return err("#msg", "Falta la fecha de nacimiento.");
+    if (!$("#sh").checked && !v("#h")) return err("#msg", "Falta la hora (o marcá «No sabemos la hora»).");
+    if ($("#sh").checked && !v("#tramo")) return err("#msg", "Elegí en qué momento del día nació, más o menos.");
+    if (!v("#l")) return err("#msg", "Falta el lugar de nacimiento.");
     if (!v("#tn")) return err("#msg", "Falta tu nombre.");
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v("#tm"))) return err("#msg", "Revisá tu mail.");
     $("#msg").hidden = true; $("#elegir").hidden = false;
@@ -226,10 +234,9 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   $("#enviar").addEventListener("click", () => {
     const t = tipo(); if (!t) return err("#msg2", "Elegí una de las dos opciones.");
     if (t === "impreso" && !v("#loc")) return err("#msg2", "Falta la localidad para la entrega.");
-    const sin = $("#sindatos").checked, o = OPC[t];
+    const o = OPC[t];
     const L = [`Hola, Bárbara. Quiero encargar «Tu bebé y las estrellas» ${o.nombre}.`, "", "EL BEBÉ"];
-    if (sin) L.push("Todavía no tengo los datos del nacimiento.");
-    else L.push(`Nombre: ${v("#n")}`, `Fecha: ${fecha(v("#fe"))}`, `Hora: ${$("#sh").checked ? "no sabemos la hora" : v("#h")}`, `Lugar: ${v("#l")}`);
+    L.push(`Nombre: ${v("#n")}`, `Fecha: ${fecha(v("#fe"))}`, `Hora: ${$("#sh").checked ? "no sabemos la hora exacta; " + v("#tramo") : v("#h")}`, `Lugar: ${v("#l")}`);
     L.push("", "EL PEDIDO", `Opción: ${o.nombre}${o.precio ? " (" + o.precio + ")" : ""}`);
     if (t === "impreso") L.push(`Ejemplares: ${Math.max(1, Math.min(20, parseInt(v("#cant"), 10) || 1))}`, `Localidad para la entrega: ${v("#loc")}`);
     L.push(`Para regalar: ${$("#regalo").checked ? "sí" : "no"}`);
@@ -239,7 +246,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     if (v("#com")) L.push("", `Comentarios: ${v("#com")}`);
     L.push("", o.pago ? "Pago con Mercado Pago desde el sitio. Gracias." : "Quedo a la espera del precio y la forma de pago. Gracias.");
     const body = L.join("\n");
-    const subject = `Encargo «Tu bebé y las estrellas», ${t === "pdf" ? "PDF" : "impreso"}${sin ? "" : " — " + v("#n")}`;
+    const subject = `Encargo «Tu bebé y las estrellas», ${t === "pdf" ? "PDF" : "impreso"}${" — " + v("#n")}`;
     $("#pedido").textContent = `Para: ${MAIL}\nAsunto: ${subject}\n\n${body}`;
     const a = $("#mail-a"); a.textContent = MAIL; a.href = `mailto:${MAIL}`;
     $("#paso-pago").innerHTML = o.pago
