@@ -161,8 +161,6 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
       <input type="text" id="loc" maxlength="80" placeholder="Por ejemplo: Palermo, CABA">
     </div>
     <label class="check"><input type="checkbox" id="regalo"> Es para regalar</label>
-    <label for="ded">Dedicatoria <span class="op">(opcional)</span></label>
-    <textarea id="ded" maxlength="300" placeholder="Unas líneas para la primera página"></textarea>
     <label for="com">Comentarios <span class="op">(opcional)</span></label>
     <textarea id="com" maxlength="600"></textarea>
 
@@ -230,7 +228,6 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     L.push("", "EL PEDIDO", `Opción: ${o.nombre}${o.precio ? " (" + o.precio + ")" : ""}`);
     if (t === "impreso") L.push(`Ejemplares: ${Math.max(1, Math.min(20, parseInt(v("#cant"), 10) || 1))}`, `Localidad para la entrega: ${v("#loc")}`);
     L.push(`Para regalar: ${$("#regalo").checked ? "sí" : "no"}`);
-    if (v("#ded")) L.push(`Dedicatoria: ${v("#ded")}`);
     L.push("", "MIS DATOS", `Nombre: ${v("#tn")}`, `Mail: ${v("#tm")}`);
     if (v("#tt")) L.push(`Teléfono: ${v("#tt")}`);
     if (v("#com")) L.push("", `Comentarios: ${v("#com")}`);
