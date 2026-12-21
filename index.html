@@ -97,7 +97,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     <img src="img/vin_estrella.png" alt="">
     <h2>Encargar el librito</h2>
     <p>Cada librito lo arma Bárbara Gutiérrez, autora de los textos y las ilustraciones, con los datos del nacimiento.</p>
-    <p>Podés pedirlo impreso a color en 13 × 18 cm, encuadernado y cosido a mano, o en PDF para mandarlo de regalo por mail o por WhatsApp.</p>
+    <p>Podés pedirlo impreso a color en 13 × 18 cm, encuadernado y cosido a mano, o en PDF para imprimirlo en casa o mandarlo de regalo por mail o por WhatsApp.</p>
   </div>
   <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
     <div class="card venta" id="venta">
@@ -149,8 +149,8 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
         Librito impreso a color de 13 × 18 cm. También recibís el PDF apenas esté listo, y Bárbara te escribe para combinar el tiempo de espera y el lugar de entrega.
         <em class="precio" data-tipo="impreso"></em></span></label>
       <label class="opcion"><input type="radio" name="tipo" value="pdf">
-        <span><b>¿Lo querés en forma de PDF descargable, para mandarlo por mail o por WhatsApp de regalo?</b>
-        Bárbara arma el librito y te lo manda en PDF por mail.
+        <span><b>¿Lo querés en forma de PDF descargable, para imprimirlo en casa o mandarlo por mail o por WhatsApp de regalo?</b>
+        Bárbara arma el librito y te lo manda por mail en dos PDF: uno para leer en pantalla y otro para imprimir en casa, con instrucciones e ideas para encuadernarlo.
         <em class="precio" data-tipo="pdf"></em></span></label>
     </div>
 
@@ -189,8 +189,8 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   const MAIL = "gutierrez.barbarita@gmail.com";
   // PRECIOS Y PAGO: completar. Si quedan vacíos, el sitio dice «Precio a consultar» y no muestra el botón de pago.
   const OPC = {
-    impreso: { nombre: "encuadernado y cosido a mano", precio: "", pago: "" },
-    pdf:     { nombre: "en PDF descargable",           precio: "", pago: "" },
+    impreso: { nombre: "encuadernado y cosido a mano", precio: "$125.000", pago: "" },
+    pdf:     { nombre: "en PDF descargable",           precio: "$25.000", pago: "" },
   };
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
