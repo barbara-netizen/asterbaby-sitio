@@ -97,7 +97,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     <img src="img/vin_estrella.png" alt="">
     <h2>Encargar el librito</h2>
     <p>Cada librito lo arma Bárbara Gutiérrez, autora de los textos y las ilustraciones, con los datos del nacimiento.</p>
-    <p>Recibís el librito en PDF para descargar, llevar a imprimir y armar vos mismo. Si lo querés impreso a color en 13 × 18 cm, encuadernado y cosido a mano por Bárbara, escribile por mail y te cuenta cuánto sale y cómo recibirlo.</p>
+    <p>Lo que recibís es el librito en PDF imprimible, con instrucciones para imprimirlo y armarlo en casa. Si lo querés impreso a color en 13 × 18 cm, encuadernado y cosido a mano por Bárbara, escribile por mail y te cuenta cuánto sale y cómo recibirlo.</p>
   </div>
   <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
     <div class="card venta" id="venta">
@@ -145,8 +145,8 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     <h3 style="margin-top:0">Tu pedido</h3>
     <div class="opciones">
       <label class="opcion"><input type="radio" name="tipo" value="pdf" checked>
-        <span><b>PDF para descargar, imprimir y armar vos mismo</b>
-        Bárbara arma el librito y te manda por mail el link de descarga del PDF. Lo llevás a imprimir (o lo imprimís en casa) y lo armás con las instrucciones e ideas para encuadernarlo que vienen incluidas. También podés mandarlo de regalo por mail o por WhatsApp.
+        <span><b>Librito en PDF imprimible, con instrucciones para armarlo en casa</b>
+        Lo que recibís es un PDF para imprimir (no el librito impreso): Bárbara lo arma con los datos del bebé y te manda por mail el link de descarga. Lo llevás a imprimir (o lo imprimís en casa) y lo armás con las instrucciones e ideas para encuadernarlo que vienen incluidas. También podés mandarlo de regalo por mail o por WhatsApp.
         <em class="precio" data-tipo="pdf"></em></span></label>
     </div>
     <p class="hint artesanal">Si querés este librito encuadernado artesanalmente por Bárbara Gutiérrez, escribime a <a class="mail-bg"></a> y te digo cuánto sale, dónde y cómo lo vas a recibir (a coordinar; la entrega a domicilio puede tener un cargo aparte).</p>
@@ -181,7 +181,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   const MAIL = "gutierrez.barbarita@gmail.com";
   // PRECIOS Y PAGO: completar. Si quedan vacíos, el sitio dice «Precio a consultar» y no muestra el botón de pago.
   const OPC = {
-    pdf:     { nombre: "en PDF descargable",           precio: "$25.000 (pesos argentinos)", pago: "https://mpago.la/1aARkh8" },
+    pdf:     { nombre: "en PDF imprimible, con instrucciones para armarlo en casa",           precio: "$25.000 (pesos argentinos)", pago: "https://mpago.la/1aARkh8" },
   };
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
@@ -226,7 +226,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     $("#pedido").textContent = `Para: ${MAIL}\nAsunto: ${subject}\n\n${body}`;
     const a = $("#mail-a"); a.textContent = MAIL; a.href = `mailto:${MAIL}`;
     $("#paso-pago").innerHTML = o.pago
-      ? `<p style="margin-top:18px"><b>2.</b> Pagá con Mercado Pago${o.precio ? " (" + o.precio + ")" : ""}:</p><a class="pagar" href="${o.pago}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`
+      ? `<p style="margin-top:18px"><b>2.</b> Pagá con Mercado Pago${o.precio ? " (" + o.precio + ")" : ""}. Con este pago recibís por mail un PDF imprimible del librito, con instrucciones para armarlo en casa.</p><a class="pagar" href="${o.pago}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`
       : `<p style="margin-top:18px"><b>2.</b> Bárbara te responde por mail con el precio y la forma de pago.</p>`;
     $("#msg2").hidden = true; $("#listo").hidden = false;
     $("#listo").scrollIntoView({ behavior: "smooth", block: "start" });
