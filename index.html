@@ -68,6 +68,7 @@ a.back{display:inline-block;margin:8px 0;font-weight:600;background:rgba(255,250
 #intro .tt span{display:inline-block;opacity:0}
 #intro .skip{position:absolute;bottom:22px;left:0;right:0;text-align:center;font-size:13px;color:#1f4e63}
 #intro.out{opacity:0;pointer-events:none}
+#condiciones{scroll-margin-top:12px}#condiciones p{margin:0 0 10px;font-size:16px}
 .venta h2{font:italic 500 25px/1.2 "Alegreya",sans-serif;color:var(--accent);margin:0 0 10px}.venta p{margin:0 0 10px;font-size:16px}.venta .firma{font:italic 400 19px "Alegreya",sans-serif;color:var(--accent)}
 .ejbtn{display:block;width:100%;text-align:center;margin:14px 0;padding:14px 16px;border-radius:14px;background:var(--paper);border:2px solid var(--aqua);color:var(--accent);font:inherit;cursor:pointer;box-shadow:0 2px 10px rgba(30,60,70,.12)}
 .ejbtn b{font:italic 600 19px "Alegreya",sans-serif;display:block}
@@ -96,8 +97,11 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   <div class="card intro">
     <img src="img/vin_estrella.png" alt="">
     <h2>Encargar el librito</h2>
-    <p>Cada librito lo arma Bárbara Gutiérrez, autora de los textos y las ilustraciones, con los datos del nacimiento.</p>
-    <p>Lo que recibís es el librito en PDF imprimible, con instrucciones para imprimirlo y armarlo en casa. Si lo querés impreso a color en 13 × 18 cm, encuadernado y cosido a mano por Bárbara, escribile por mail y te cuenta cuánto sale y cómo recibirlo.</p>
+    <p>Soy Bárbara Gutiérrez, autora de los textos y las ilustraciones. Armo cada librito con los datos del nacimiento.</p>
+    <p>Podés recibirlo de dos maneras:</p>
+    <p><b>En PDF, para imprimir en casa</b>, con instrucciones para armarlo y encuadernarlo: <b class="precio" data-tipo="pdf"></b>.</p>
+    <p><b>Impreso y encuadernado a mano por mí</b>, a color, en 13 × 18 cm: <b class="precio" data-tipo="impreso"></b>. El envío a domicilio va aparte.</p>
+    <p class="hint">Pago único. <a href="#condiciones">Entrega, cambios y devoluciones</a>.</p>
   </div>
   <button class="ejbtn" type="button" id="ver-ejemplo"><b>Hacé click aquí para ver un ejemplo</b>Barbara, 29-01-2026, 00:55, Buenos Aires</button>
     <div class="card venta" id="venta">
@@ -142,19 +146,35 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   </form>
 
   <div class="card" id="elegir" hidden>
-    <h3 style="margin-top:0">Tu pedido</h3>
+    <h3 style="margin-top:0">¿Cómo lo querés?</h3>
     <div class="opciones">
-      <label class="opcion"><input type="radio" name="tipo" value="pdf" checked>
-        <span><b>Librito en PDF imprimible, con instrucciones para armarlo en casa</b>
-        Lo que recibís es un PDF para imprimir (no el librito impreso): Bárbara lo arma con los datos del bebé y te manda por mail el link de descarga. Lo llevás a imprimir (o lo imprimís en casa) y lo armás con las instrucciones e ideas para encuadernarlo que vienen incluidas. También podés mandarlo de regalo por mail o por WhatsApp.
+      <label class="opcion"><input type="radio" name="tipo" value="pdf">
+        <span><b>PDF para imprimir en casa</b>
+        Armo el librito con los datos del bebé y te mando por mail el link de descarga. Lo imprimís en casa o en una fotocopiadora y lo armás con las instrucciones incluidas. No recibís un librito impreso.
         <em class="precio" data-tipo="pdf"></em></span></label>
+      <label class="opcion"><input type="radio" name="tipo" value="impreso">
+        <span><b>Librito encuadernado a mano</b>
+        Lo imprimo a color y lo coso yo. Está listo en una semana desde el pago y la confirmación de los datos. Lo retirás por mi casa o en un punto de encuentro, en Buenos Aires; el envío a domicilio se acuerda y se paga aparte.
+        <em class="precio" data-tipo="impreso"></em></span></label>
     </div>
-    <p class="hint artesanal">Si querés este librito encuadernado artesanalmente por Bárbara Gutiérrez, escribime a <a class="mail-bg"></a> y te digo cuánto sale, dónde y cómo lo vas a recibir (a coordinar; la entrega a domicilio puede tener un cargo aparte).</p>
+    <div id="solo-impreso" hidden>
+      <label for="cant">Cantidad de ejemplares</label>
+      <input type="number" id="cant" min="1" max="20" value="1" inputmode="numeric">
+      <label for="entrega">Entrega</label>
+      <select id="entrega">
+        <option value="">Elegí una opción</option>
+        <option value="retiro por tu casa">Retiro por tu casa</option>
+        <option value="punto de encuentro">Punto de encuentro</option>
+        <option value="envío a domicilio (a convenir aparte)">Envío a domicilio (a convenir aparte)</option>
+      </select>
+      <label for="loc">Tu localidad</label>
+      <input type="text" id="loc" maxlength="80" placeholder="Por ejemplo: Palermo, CABA">
+    </div>
     <label class="check"><input type="checkbox" id="regalo"> Es para regalar</label>
     <label for="com">Comentarios <span class="op">(opcional)</span></label>
     <textarea id="com" maxlength="600"></textarea>
 
-    <p class="hint">Bárbara responde cada pedido por mail; puede demorar hasta 24 horas en contestar.</p>
+    <p class="hint">Respondo cada pedido por mail; puedo demorar hasta 24 horas en contestar. Antes de enviar, leé <a href="#condiciones">entrega, cambios y devoluciones</a>.</p>
     <button class="main" type="button" id="enviar">Enviar el pedido</button>
     <div id="msg2" class="note" hidden></div>
   </div>
@@ -165,8 +185,17 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     <p class="hint">Si no se abrió nada, copiá el pedido y mandalo a <b><a id="mail-a"></a></b>.</p>
     <button class="sec" id="copiar" type="button">Copiar el pedido</button>
     <div id="paso-pago"></div>
-    <p class="hint">Bárbara puede demorar hasta 24 horas en contestar.</p>
+    <p class="hint">Puedo demorar hasta 24 horas en contestar.</p>
     <pre id="pedido"></pre>
+  </div>
+
+  <div class="card" id="condiciones">
+    <h2>Entrega, cambios y devoluciones</h2>
+    <p><b>Antes de empezar.</b> Te confirmo por mail los datos del bebé. Revisalos bien: con ellos se calcula todo el librito.</p>
+    <p><b>Si te arrepentís.</b> Podés cancelar y te devuelvo todo el dinero mientras no te haya mandado el PDF o, si encargaste el librito encuadernado, mientras no lo haya mandado a imprimir. Después ya no, porque es un trabajo hecho a medida con los datos de tu bebé.</p>
+    <p><b>Si el error es mío</b>, o el archivo no se abre, o el librito llega dañado, lo corrijo o lo hago de nuevo sin costo. Si no puedo resolverlo, te devuelvo el dinero.</p>
+    <p><b>Si hubo un error en los datos que me pasaste</b>, corrijo el PDF una vez sin cargo. Si el librito ya está impreso, acordamos el costo de hacerlo otra vez.</p>
+    <p><b>Cómo pedirlo.</b> Escribime a <a class="mail-bg" data-asunto="Cancelación o reclamo de un pedido"></a> con el nombre del bebé. La devolución se hace por Mercado Pago, el mismo medio con el que pagaste.</p>
   </div>
 
 </main>
@@ -181,7 +210,8 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   const MAIL = "gutierrez.barbarita@gmail.com";
   // PRECIOS Y PAGO: completar. Si quedan vacíos, el sitio dice «Precio a consultar» y no muestra el botón de pago.
   const OPC = {
-    pdf:     { nombre: "en PDF imprimible, con instrucciones para armarlo en casa",           precio: "$\u00a015.000 (pesos argentinos)", pago: "" },
+    pdf:     { nombre: "en PDF para imprimir en casa", precio: "$\u00a015.000 (pesos argentinos)", pago: "" },
+    impreso: { nombre: "encuadernado a mano",          precio: "$\u00a060.000 (pesos argentinos)", pago: "" },
   };
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
@@ -192,7 +222,8 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   if (q.get("l")) $("#l").value = q.get("l");
   document.querySelectorAll(".precio").forEach((e) => { const o = OPC[e.dataset.tipo]; e.textContent = o.precio ? o.precio : "Precio a consultar"; });
   const tipo = () => { const r = document.querySelector('input[name="tipo"]:checked'); return r ? r.value : ""; };
-  document.querySelectorAll(".mail-bg").forEach((a) => { a.textContent = MAIL; a.href = `mailto:${MAIL}?subject=${encodeURIComponent("«Tu bebé y las estrellas» encuadernado a mano")}`; });
+  document.querySelectorAll(".mail-bg").forEach((a) => { a.textContent = MAIL; a.href = `mailto:${MAIL}?subject=${encodeURIComponent(a.dataset.asunto || "«Tu bebé y las estrellas»")}`; });
+  document.querySelectorAll('input[name="tipo"]').forEach((e) => e.addEventListener("change", () => { $("#solo-impreso").hidden = tipo() !== "impreso"; $("#msg2").hidden = true; }));
   const fecha = (x) => { if (!x) return ""; const [y, m, d] = x.split("-"); return `${d}/${m}/${y}`; };
   const err = (id, t) => { const m = $(id); m.className = "note err"; m.textContent = t; m.hidden = false; };
   const v = (id) => $(id).value.trim();
@@ -211,23 +242,26 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   });
 
   $("#enviar").addEventListener("click", () => {
-    const t = tipo() || "pdf";
+    const t = tipo(); if (!t) return err("#msg2", "Elegí una de las dos opciones.");
+    if (t === "impreso" && !v("#entrega")) return err("#msg2", "Elegí cómo querés recibirlo.");
+    if (t === "impreso" && !v("#loc")) return err("#msg2", "Falta tu localidad.");
     const o = OPC[t];
     const L = [`Hola, Bárbara. Quiero encargar «Tu bebé y las estrellas» ${o.nombre}.`, "", "EL BEBÉ"];
     L.push(`Nombre: ${v("#n")}`, `Fecha: ${fecha(v("#fe"))}`, `Hora: ${v("#h")}`, `Lugar: ${v("#l")}`, `Color de la ropa: ${v("#ropa")}`);
-    L.push("", "EL PEDIDO", `Opción: ${o.nombre}${o.precio ? " (" + o.precio + ")" : ""}`);
+    L.push("", "EL PEDIDO", `Opción: ${o.nombre}${o.precio ? ": " + o.precio : ""}`);
+    if (t === "impreso") L.push(`Ejemplares: ${Math.max(1, Math.min(20, parseInt(v("#cant"), 10) || 1))}`, `Entrega: ${v("#entrega")}`, `Localidad: ${v("#loc")}`);
     L.push(`Para regalar: ${$("#regalo").checked ? "sí" : "no"}`);
     L.push("", "MIS DATOS", `Nombre: ${v("#tn")}`, `Mail: ${v("#tm")}`);
     if (v("#tt")) L.push(`Teléfono: ${v("#tt")}`);
     if (v("#com")) L.push("", `Comentarios: ${v("#com")}`);
     L.push("", o.pago ? "Pago con Mercado Pago desde el sitio. Gracias." : "Quedo a la espera del link de pago. Gracias.");
     const body = L.join("\n");
-    const subject = `Encargo «Tu bebé y las estrellas», PDF${" — " + v("#n")}`;
+    const subject = `Encargo «Tu bebé y las estrellas», ${t === "pdf" ? "PDF" : "encuadernado a mano"}${" — " + v("#n")}`;
     $("#pedido").textContent = `Para: ${MAIL}\nAsunto: ${subject}\n\n${body}`;
     const a = $("#mail-a"); a.textContent = MAIL; a.href = `mailto:${MAIL}`;
     $("#paso-pago").innerHTML = o.pago
-      ? `<p style="margin-top:18px"><b>2.</b> Pagá con Mercado Pago${o.precio ? " (" + o.precio + ")" : ""}. Con este pago recibís por mail un PDF imprimible del librito, con instrucciones para armarlo en casa.</p><a class="pagar" href="${o.pago}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`
-      : `<p style="margin-top:18px"><b>2.</b> Bárbara te responde por mail con el link de pago de Mercado Pago.</p>`;
+      ? `<p style="margin-top:18px"><b>2.</b> Pagá con Mercado Pago${o.precio ? ": " + o.precio : ""}. ${t === "pdf" ? "Con este pago recibís por mail un PDF para imprimir, con instrucciones para armarlo en casa." : "Es el precio de un ejemplar, sin envío."}</p><a class="pagar" href="${o.pago}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`
+      : `<p style="margin-top:18px"><b>2.</b> Te respondo por mail para confirmar los datos y te mando el link de pago de Mercado Pago.</p>`;
     $("#msg2").hidden = true; $("#listo").hidden = false;
     $("#listo").scrollIntoView({ behavior: "smooth", block: "start" });
     location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
