@@ -181,7 +181,7 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
   const MAIL = "gutierrez.barbarita@gmail.com";
   // PRECIOS Y PAGO: completar. Si quedan vacíos, el sitio dice «Precio a consultar» y no muestra el botón de pago.
   const OPC = {
-    pdf:     { nombre: "en PDF imprimible, con instrucciones para armarlo en casa",           precio: "$25.000 (pesos argentinos)", pago: "https://mpago.la/1aARkh8" },
+    pdf:     { nombre: "en PDF imprimible, con instrucciones para armarlo en casa",           precio: "$\u00a015.000 (pesos argentinos)", pago: "" },
   };
   const $ = (s) => document.querySelector(s);
   const q = new URLSearchParams(location.search);
@@ -220,14 +220,14 @@ a.pagar{display:block;text-align:center;margin-top:10px;padding:13px;border-radi
     L.push("", "MIS DATOS", `Nombre: ${v("#tn")}`, `Mail: ${v("#tm")}`);
     if (v("#tt")) L.push(`Teléfono: ${v("#tt")}`);
     if (v("#com")) L.push("", `Comentarios: ${v("#com")}`);
-    L.push("", o.pago ? "Pago con Mercado Pago desde el sitio. Gracias." : "Quedo a la espera del precio y la forma de pago. Gracias.");
+    L.push("", o.pago ? "Pago con Mercado Pago desde el sitio. Gracias." : "Quedo a la espera del link de pago. Gracias.");
     const body = L.join("\n");
     const subject = `Encargo «Tu bebé y las estrellas», PDF${" — " + v("#n")}`;
     $("#pedido").textContent = `Para: ${MAIL}\nAsunto: ${subject}\n\n${body}`;
     const a = $("#mail-a"); a.textContent = MAIL; a.href = `mailto:${MAIL}`;
     $("#paso-pago").innerHTML = o.pago
       ? `<p style="margin-top:18px"><b>2.</b> Pagá con Mercado Pago${o.precio ? " (" + o.precio + ")" : ""}. Con este pago recibís por mail un PDF imprimible del librito, con instrucciones para armarlo en casa.</p><a class="pagar" href="${o.pago}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>`
-      : `<p style="margin-top:18px"><b>2.</b> Bárbara te responde por mail con el precio y la forma de pago.</p>`;
+      : `<p style="margin-top:18px"><b>2.</b> Bárbara te responde por mail con el link de pago de Mercado Pago.</p>`;
     $("#msg2").hidden = true; $("#listo").hidden = false;
     $("#listo").scrollIntoView({ behavior: "smooth", block: "start" });
     location.href = `mailto:${MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
